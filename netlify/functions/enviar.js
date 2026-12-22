@@ -23,6 +23,14 @@ const esc = (s) =>
 // Evita inyección de saltos de línea en cabeceras (asunto / reply-to).
 const oneLine = (s) => String(s).replace(/[\r\n]+/g, ' ').trim().slice(0, 200);
 
+// Correo estricto: solo caracteres de dirección normales (sin ? & # % , ; etc.), para que no
+// pueda inyectar parámetros en el enlace mailto: ni en el Reply-To.
+const EMAIL_RE = /^[A-Za-z0-9._+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
+const safeEmail = (v) => {
+  const e = oneLine(v || '');
+  return e.length <= 120 && EMAIL_RE.test(e) ? e : '';
+};
+
 
 // ───────────── Plantilla del correo ─────────────
 const C = { cream: '#FAF7F3', creamAlt: '#F3EBE0', gold: '#B8935A', goldLight: '#D4B483', dark: '#1E1710', text: '#2A2118', muted: '#8A8077', line: '#E8DDD0' };
@@ -72,14 +80,14 @@ const cell = (label, value) =>
 
 function renderContact(d, extras, when) {
   const nombre = d.nombre || 'Sin nombre';
-  const correo = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(d.correo || '') ? d.correo : '';
+  const correo = safeEmail(d.correo);
   const wa = waNumber(d.celular);
   const tel = wa ? '+' + wa : '';
   const subjectRe = encodeURIComponent('Tu consulta en Casona El Castillo');
   const saludo = encodeURIComponent(`Hola ${String(nombre).split(' ')[0]}, te escribimos de Casona El Castillo por tu consulta.`);
 
   const botones = [
-    correo && button(`mailto:${correo}?subject=${subjectRe}`, 'Responder por correo', true),
+    correo && button(`mailto:${encodeURIComponent(correo)}?subject=${subjectRe}`, 'Responder por correo', true),
     wa && button(`https://wa.me/${wa}?text=${saludo}`, 'WhatsApp', !correo),
     tel && button(`tel:${tel}`, 'Llamar', false),
   ].filter(Boolean).join('');
@@ -155,8 +163,7 @@ exports.handler = async (event) => {
   if (entries.length > MAX_FIELDS) return json(400, { ok: false, error: 'too_many_fields' });
 
   const subject = oneLine(data._subject || 'Nueva solicitud de cotización · casonafundoelcastillo.cl');
-  const replyTo = oneLine(data._replyto || '');
-  const validReplyTo = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(replyTo) ? replyTo : undefined;
+  const validReplyTo = safeEmail(data._replyto) || undefined;
 
   const when = new Date().toLocaleString('es-CL', { timeZone: 'America/Santiago', dateStyle: 'long', timeStyle: 'short' });
   const clean = (v) => String(v).slice(0, 5000);
