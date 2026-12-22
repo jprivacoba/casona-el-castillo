@@ -131,7 +131,7 @@ Todo esto viene del código (`lib/sections.dart`, `old_web/pages/servicios.html`
 
 - Parque diseñado por paisajista francés, +80 años, árboles centenarios, acceso privado
 - Casona antigua restaurada: baños modernos, cocina de +300 m²
-- Carpa de eventos: más de **300 personas**, clima controlado, iluminación especial, equipamiento completo
+- Carpa de eventos: **400 m²** (confirmado por JP, 2026-12-22), más de **300 personas**, clima controlado, iluminación especial, equipamiento completo
 - Ubicación: Calle Larga, Los Andes, Región de Valparaíso · lat −32,8850 lon −70,6494 · a 5 min del Casino Enjoy Santiago · ~75 km de Santiago
 - Contacto: +56 9 9779 4301 (WhatsApp) · casonaelcastillo1933@gmail.com · @casonafundoelcastillo
 - Confirmado por JP (2026-07-29): catering externo **permitido**, estacionamiento privado **sí**, ceremonia civil en el lugar **sí**, plan de lluvia = **carpa**
@@ -148,6 +148,12 @@ Hechas (2026-08-24): 3 páginas estáticas HTML independientes de la app Flutter
 Cada una: título/meta description propios, contenido real distinto (no copia del home, para evitar que Google las trate como doorway pages), imágenes reales del sitio sin repetir el mismo hero entre páginas, JSON-LD liviano (`WebPage` + `BreadcrumbList`, sin duplicar todo el schema del home), CTA a WhatsApp y al `#contacto` del sitio principal. Agregadas a `web/sitemap.xml` y enlazadas desde el footer de la app (`lib/main.dart` → `_buildFooter`) para que no queden huérfanas.
 
 **Para agregar una nueva página de este tipo:** copiar el patrón de una existente (mismo `<head>`/CSS/paleta), cambiar título/meta/JSON-LD/contenido/imágenes, agregar a `sitemap.xml` y a la lista de `_footerLink(...)` en `main.dart`.
+
+---
+
+## Imágenes
+
+Solo fotos reales del lugar: **no publicar imágenes generadas o retocadas con IA** (decisión de JP, 2026-12-22; se quitaron `carpa1-6.png`, `foto pack.jpg` y `foto asado.jpg`). Antes de agregar una imagen nueva, revisar metadatos: `grep -la c2pa <archivo>`.
 
 ---
 

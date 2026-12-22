@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:video_player/video_player.dart';
 import 'theme.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -12,56 +11,27 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  late VideoPlayerController _controller;
-  bool _initialized = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = VideoPlayerController.asset('assets/videos/casona_final.mp4')
-      ..setLooping(true)
-      ..setVolume(0)
-      ..initialize().then((_) {
-        if (mounted) {
-          setState(() => _initialized = true);
-          _controller.play();
-        }
-      });
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
   @override
   Widget build(BuildContext context) {
     final isMobile = MediaQuery.of(context).size.width < 700;
-    final heroHeight = isMobile ? 480.0 : 520.0;
+    // Alta, pero dejando asomar la franja de cifras que va debajo.
+    final screenHeight = MediaQuery.of(context).size.height;
+    final heroHeight = isMobile
+        ? (screenHeight - 64).clamp(480.0, 620.0)
+        : (screenHeight - 180).clamp(520.0, 720.0);
     final titleSize = isMobile ? 42.0 : 68.0;
 
     return Stack(
       children: [
-        // Video hero (fallback a imagen mientras carga)
+        // Foto real de un evento en la carpa (el video queda en "Ver video")
         SizedBox(
           height: heroHeight,
           width: double.infinity,
-          child: _initialized
-              ? FittedBox(
-                  fit: BoxFit.cover,
-                  clipBehavior: Clip.hardEdge,
-                  child: SizedBox(
-                    width: _controller.value.size.width,
-                    height: _controller.value.size.height,
-                    child: VideoPlayer(_controller),
-                  ),
-                )
-              : Image.asset(
-                  'assets/images/hero.jpg',
-                  fit: BoxFit.cover,
-                  cacheWidth: 1400,
-                ),
+          child: Image.asset(
+            'assets/images/carpa/carpa_new21.jpg',
+            fit: BoxFit.cover,
+            cacheWidth: 1920,
+          ),
         ),
         // Gradiente oscuro
         Container(
@@ -71,8 +41,8 @@ class _HomeScreenState extends State<HomeScreen> {
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
               colors: [
-                Color(0x77000000),
-                Color(0xCC000000),
+                Color(0x55000000),
+                Color(0xAA000000),
               ],
             ),
           ),
@@ -146,25 +116,25 @@ class _HomeScreenState extends State<HomeScreen> {
                     spacing: 16,
                     runSpacing: 12,
                     children: [
-                      OutlinedButton(
+                      FilledButton(
                         onPressed: widget.onContactTap,
-                        style: OutlinedButton.styleFrom(
+                        style: FilledButton.styleFrom(
+                          backgroundColor: AppTheme.gold,
                           foregroundColor: Colors.white,
-                          side: const BorderSide(color: AppTheme.gold, width: 1.5),
                           padding: EdgeInsets.symmetric(
-                            horizontal: isMobile ? 24 : 36,
-                            vertical: 14,
+                            horizontal: isMobile ? 28 : 40,
+                            vertical: 18,
                           ),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(4),
                           ),
                         ),
                         child: Text(
-                          'SOLICITAR INFORMACIÓN',
+                          'COTIZA TU FECHA',
                           style: TextStyle(
-                            fontSize: isMobile ? 11 : 12,
+                            fontSize: isMobile ? 12 : 13,
                             letterSpacing: 2,
-                            fontWeight: FontWeight.w600,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
                       ),

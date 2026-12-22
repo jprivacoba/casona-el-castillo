@@ -12,7 +12,7 @@ class GalleryScreen extends StatelessWidget {
     'assets/images/quienes-somos.jpg',
     'assets/images/tranque.jpeg',
     'assets/images/ubicacion.jpg',
-    'assets/images/foto pack.jpg',
+    'assets/images/carpa/carpa_new14.jpg',
     'assets/images/img2.jpg',
     'assets/images/img3.jpg',
     'assets/images/img4.jpg',

@@ -7,6 +7,7 @@ import 'analytics.dart';
 import 'config.dart';
 import 'theme.dart';
 import 'home_screen.dart';
+import 'highlights_section.dart';
 import 'gallery_screen.dart';
 import 'menu_screen.dart';
 import 'contact_screen.dart';
@@ -114,11 +115,12 @@ class _MainNavigationState extends State<MainNavigation> {
 
   @override
   Widget build(BuildContext context) {
-    final isMobile = MediaQuery.of(context).size.width < 700;
+    // El menú completo más el botón "Cotizar" necesita ~1180px; bajo eso, drawer.
+    final compactNav = MediaQuery.of(context).size.width < 1180;
 
     return Scaffold(
       backgroundColor: AppTheme.cream,
-      drawer: isMobile ? _buildDrawer(context) : null,
+      drawer: compactNav ? _buildDrawer(context) : null,
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(64),
         child: Builder(
@@ -131,7 +133,7 @@ class _MainNavigationState extends State<MainNavigation> {
             ),
             child: SafeArea(
               child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: isMobile ? 16 : 32),
+                padding: EdgeInsets.symmetric(horizontal: compactNav ? 16 : 32),
                 child: Row(
                   children: [
                     GestureDetector(
@@ -142,12 +144,14 @@ class _MainNavigationState extends State<MainNavigation> {
                       ),
                     ),
                     const Spacer(),
-                    if (isMobile)
+                    if (compactNav) ...[
+                      _quoteButton(),
+                      const SizedBox(width: 8),
                       IconButton(
                         icon: const Icon(Icons.menu, color: AppTheme.dark),
                         onPressed: () => Scaffold.of(ctx).openDrawer(),
-                      )
-                    else ...[
+                      ),
+                    ] else ...[
                       _navItem('Inicio', _homeKey),
                       _navItem('Quiénes Somos', _aboutKey),
                       _navItem('Galería', _galleryKey),
@@ -168,6 +172,8 @@ class _MainNavigationState extends State<MainNavigation> {
                         url: 'https://wa.me/56997794301',
                         dark: false,
                       ),
+                      const SizedBox(width: 16),
+                      _quoteButton(),
                     ],
                   ],
                 ),
@@ -175,6 +181,17 @@ class _MainNavigationState extends State<MainNavigation> {
             ),
           ),
         ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        tooltip: 'Escríbenos por WhatsApp',
+        backgroundColor: const Color(0xFF25D366),
+        foregroundColor: Colors.white,
+        shape: const CircleBorder(),
+        onPressed: () {
+          trackEvent('contact_click', {'channel': 'whatsapp'});
+          launchUrl(Uri.parse('https://wa.me/56997794301'), mode: LaunchMode.externalApplication);
+        },
+        child: const FaIcon(FontAwesomeIcons.whatsapp, size: 28),
       ),
       body: SelectionArea(
         child: SingleChildScrollView(
@@ -187,6 +204,8 @@ class _MainNavigationState extends State<MainNavigation> {
                 onContactTap: () => _scrollToSection(_contactKey),
                 onVideoTap: _showVideoModal,
               ),
+              const StatsStrip(),
+              const EventTypesSection(),
               AboutSection(key: _aboutKey),
               GallerySection(key: _galleryKey),
               HistoriaEventosSection(key: _historiaEventosKey),
@@ -198,6 +217,22 @@ class _MainNavigationState extends State<MainNavigation> {
             ],
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _quoteButton() {
+    return FilledButton(
+      onPressed: () => _scrollToSection(_contactKey),
+      style: FilledButton.styleFrom(
+        backgroundColor: AppTheme.gold,
+        foregroundColor: Colors.white,
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+      ),
+      child: const Text(
+        'COTIZAR',
+        style: TextStyle(fontSize: 12, letterSpacing: 1.5, fontWeight: FontWeight.w700),
       ),
     );
   }
