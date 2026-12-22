@@ -7,6 +7,26 @@ import 'theme.dart';
 // Reemplaza con tu ID de Formspree: https://formspree.io → New form → copia el ID
 const _kFormspreeId = 'xyknkdqo';
 
+// Envío principal: función de Netlify (netlify/functions/enviar.js, correo vía Resend).
+// Respaldo: Formspree, solo si la función falla. Formspree retiene los envíos al pasar su
+// límite mensual pero igual responde OK, por eso NO es el principal.
+const _kEnviarEndpoint = '/.netlify/functions/enviar';
+
+Future<bool> _postJson(Uri url, Map<String, dynamic> body) async {
+  try {
+    final response = await http
+        .post(
+          url,
+          headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+          body: jsonEncode(body),
+        )
+        .timeout(const Duration(seconds: 20));
+    return response.statusCode < 400;
+  } catch (_) {
+    return false;
+  }
+}
+
 class ContactSection extends StatefulWidget {
   const ContactSection({super.key});
 
@@ -69,25 +89,25 @@ class _ContactSectionState extends State<ContactSection> {
       final isLocalhost = Uri.base.host == 'localhost' || Uri.base.host == '127.0.0.1';
 
       if (!isLocalhost) {
-        final response = await http.post(
-          Uri.parse('https://formspree.io/f/$_kFormspreeId'),
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json',
-          },
-          body: jsonEncode({
-            'nombre': _nameController.text,
-            '_replyto': _emailController.text,
-            'celular': _phoneController.text,
-            'tipo_evento': _tipoEvento ?? '',
-            'fecha_aproximada': _dateController.text,
-            'numero_invitados': _guestsController.text,
-            'mensaje': _messageController.text,
-          }),
-        );
-        if (response.statusCode >= 400) {
-          throw Exception('Status ${response.statusCode}');
-        }
+        final campos = {
+          'nombre': _nameController.text,
+          'celular': _phoneController.text,
+          'correo': _emailController.text,
+          'tipo_evento': _tipoEvento ?? '',
+          'fecha_aproximada': _dateController.text,
+          'numero_invitados': _guestsController.text,
+          'mensaje': _messageController.text,
+        };
+        final enviado = await _postJson(Uri.base.resolve(_kEnviarEndpoint), {
+          ...campos,
+          '_replyto': _emailController.text,
+          '_subject': 'Cotización web · ${_nameController.text}',
+        }) ||
+            await _postJson(Uri.parse('https://formspree.io/f/$_kFormspreeId'), {
+              ...campos,
+              '_replyto': _emailController.text,
+            });
+        if (!enviado) throw Exception('Fallaron ambos servicios');
       }
 
       trackEvent('generate_lead');

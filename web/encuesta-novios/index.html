@@ -476,6 +476,8 @@
   <script>
     (function () {
       var FORMSPREE_ID = 'xyknkdqo'; // mismo formulario que el de contacto: llega al correo de contacto
+      // Principal: función de Netlify (correo vía Resend). Respaldo: Formspree, solo si falla.
+      var ENVIAR_URL = '/.netlify/functions/enviar';
       var form = document.getElementById('encuesta');
       var statusEl = document.getElementById('status');
       var btn = document.getElementById('enviar');
@@ -554,16 +556,22 @@
         var isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
         btn.disabled = true; btn.textContent = 'Enviando…';
 
+        function post(url, body) {
+          return fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(body)
+          }).then(function (r) { return r.ok; }, function () { return false; });
+        }
+
         var send = isLocal
-          ? (console.log('[encuesta] (localhost, no se envía)', payload), Promise.resolve({ ok: true }))
-          : fetch('https://formspree.io/f/' + FORMSPREE_ID, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-              body: JSON.stringify(payload)
+          ? (console.log('[encuesta] (localhost, no se envía)', payload), Promise.resolve(true))
+          : post(ENVIAR_URL, payload).then(function (ok) {
+              return ok || post('https://formspree.io/f/' + FORMSPREE_ID, payload);
             });
 
-        send.then(function (r) {
-          if (!r.ok) throw new Error('Status ' + r.status);
+        send.then(function (ok) {
+          if (!ok) throw new Error('Fallaron ambos servicios');
           done();
         }).catch(function () {
           btn.disabled = false; btn.textContent = 'Enviar encuesta';

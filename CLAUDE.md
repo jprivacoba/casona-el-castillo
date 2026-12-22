@@ -156,10 +156,21 @@ Cada una: título/meta description propios, contenido real distinto (no copia de
 `web/encuesta-novios/index.html` (2026-10-26): página estática, mismo patrón que las landing pages pero **privada** — solo se accede por la URL que se envía a los novios (`https://casonafundoelcastillo.cl/encuesta-novios/`).
 
 - **No indexable:** `<meta robots noindex,nofollow,noarchive>` + header `X-Robots-Tag` en `netlify.toml`. **No** va en `sitemap.xml`, **no** se enlaza desde el footer/`main.dart`, y **no** se agrega a `robots.txt` (un `Disallow` delataría la URL). No contar GA4 aquí.
-- **Envío:** `fetch` JSON al mismo Formspree del formulario de contacto (`xyknkdqo`), así que las respuestas llegan al correo de contacto con `formulario: encuesta_novios` y `_subject` con la fecha del matrimonio. En `localhost` no envía (solo `console.log`), igual que `contact_screen.dart`. Honeypot `_gotcha`.
+- **Envío:** `fetch` JSON a la función de envío (ver sección "Envío de formularios"), así que las respuestas llegan al correo de contacto con `formulario: encuesta_novios` y `_subject` con la fecha del matrimonio. En `localhost` no envía (solo `console.log`), igual que `contact_screen.dart`. Honeypot `_gotcha`.
 - **Preguntas:** las 12 del documento original + sección "Sobre su matrimonio", filas extra en instalaciones (carpa, cocina) y atención (día del evento, proveedores), "cómo nos conocieron", "volverían a elegirnos" y permiso de testimonio/contacto. Las claves del correo llevan prefijo numérico (`01 · …`) para que se lean en orden.
 - **Probar local:** el dev server de Flutter cae al SPA en `/encuesta-novios/`; usar `/encuesta-novios/index.html`.
 - Para otra encuesta (otro evento), reutilizar la página y cambiar el copy; el cuerpo del correo se arma solo desde los `data-key`.
+
+---
+
+## Envío de formularios (función Netlify + Resend, respaldo Formspree)
+
+El formulario de contacto (`lib/contact_screen.dart`) y la encuesta hacen POST JSON a `/.netlify/functions/enviar` (`netlify/functions/enviar.js`), que manda el correo por Resend a `casonaelcastillo1933@gmail.com`. **Solo si la función falla** se usa Formspree (`xyknkdqo`) de respaldo. Campos con prefijo `_` son metadatos (`_subject`, `_replyto`, `_gotcha`); el resto se arma como tabla en el correo.
+
+- **Por qué no Formspree primero:** el plan free (50/mes) **retiene** los envíos al pasarse pero responde OK, así que el cliente no puede detectar el fallo ni usar un fallback. Con la función sí hay error real. No volver a "enviar a ambos" (duplica correos).
+- **Env vars en Netlify:** `RESEND_API_KEY` (nunca en el repo), opcionales `CONTACT_TO_EMAIL` y `CONTACT_FROM`.
+- **Remitente:** Resend en modo prueba (`onboarding@resend.dev`) solo envía al correo dueño de la cuenta Resend. Para enviar a la casona hay que verificar un dominio en Resend y poner `CONTACT_FROM` con ese dominio.
+- **Probar local:** `RESEND_API_KEY=... node -e "require('./netlify/functions/enviar.js').handler({httpMethod:'POST',body:JSON.stringify({nombre:'x'})}).then(console.log)"` (manda un correo real).
 
 ---
 

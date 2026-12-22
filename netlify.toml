@@ -5,6 +5,10 @@
 [build.environment]
   FLUTTER_VERSION = "stable"
 
+# Función de envío de formularios (Resend). Requiere RESEND_API_KEY en Netlify.
+[functions]
+  directory = "netlify/functions"
+
 # Content-Type explícito con charset=utf-8: sin esto los acentos del español
 # (más de 80 años, iluminación, cóctel) llegan mal decodificados a los crawlers.
 [[headers]]
