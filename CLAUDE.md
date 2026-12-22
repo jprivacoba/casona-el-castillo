@@ -19,7 +19,7 @@ App Flutter para "Casona El Castillo" — hotel/restaurante/lugar turístico. Ap
 **Pantallas:**
 
 - `home_screen.dart` — pantalla principal
-- `gallery_screen.dart` — galería de fotos
+- La galería única (pestañas) vive en `sections.dart` → `HistoriaEventosSection`
 - `menu_screen.dart` — carta/menú del restaurante
 - `contact_screen.dart` — información de contacto
 - `sections.dart` — secciones de contenido
@@ -60,7 +60,6 @@ lib/
   config.dart              — URLs, textos y configuración
   theme.dart               — colores y estilos
   home_screen.dart
-  gallery_screen.dart
   menu_screen.dart
   contact_screen.dart
   faq_section.dart         — preguntas frecuentes (espejo del FAQPage, ver SEO)
@@ -132,7 +131,7 @@ Todo esto viene del código (`lib/sections.dart`, `old_web/pages/servicios.html`
 - Parque diseñado por paisajista francés, +80 años, árboles centenarios, acceso privado
 - Casona antigua restaurada: baños modernos, cocina de +300 m²
 - Carpa de eventos: **400 m²** (confirmado por JP, 2026-12-22), más de **300 personas**, clima controlado, iluminación especial, equipamiento completo
-- Ubicación: Calle Larga, Los Andes, Región de Valparaíso · lat −32,8850 lon −70,6494 · a 5 min del Casino Enjoy Santiago · ~75 km de Santiago
+- Ubicación: Calle Larga, Los Andes, Región de Valparaíso · lat −32,8850 lon −70,6494 · a 5 min del Casino Enjoy Santiago (no publicar la distancia a Santiago: decisión de JP, 2026-12-22) · cotizaciones desde **120 invitados**
 - Contacto: +56 9 9779 4301 (WhatsApp) · casonaelcastillo1933@gmail.com · @casonafundoelcastillo
 - Confirmado por JP (2026-07-29): catering externo **permitido**, estacionamiento privado **sí**, ceremonia civil en el lugar **sí**, plan de lluvia = **carpa**
 - Servicios (de `old_web/pages/servicios.html`): planificación integral, banquetería de autor, ambientación floral, coordinación día del evento

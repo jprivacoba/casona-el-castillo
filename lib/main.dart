@@ -8,7 +8,6 @@ import 'config.dart';
 import 'theme.dart';
 import 'home_screen.dart';
 import 'highlights_section.dart';
-import 'gallery_screen.dart';
 import 'menu_screen.dart';
 import 'contact_screen.dart';
 import 'faq_section.dart';
@@ -61,7 +60,6 @@ class _MainNavigationState extends State<MainNavigation> {
   final GlobalKey _homeKey = GlobalKey();
   final GlobalKey _aboutKey = GlobalKey();
   final GlobalKey _historiaEventosKey = GlobalKey();
-  final GlobalKey _galleryKey = GlobalKey();
   final GlobalKey _menuKey = GlobalKey();
   final GlobalKey _locationKey = GlobalKey();
   final GlobalKey _faqKey = GlobalKey();
@@ -88,8 +86,7 @@ class _MainNavigationState extends State<MainNavigation> {
     final key = switch (_initialFragment) {
       'inicio' => _homeKey,
       'nosotros' => _aboutKey,
-      'galeria' => _galleryKey,
-      'historia' => _historiaEventosKey,
+      'galeria' || 'historia' => _historiaEventosKey,
       'ubicacion' => _locationKey,
       'menu' => _menuKey,
       'faq' => _faqKey,
@@ -154,8 +151,7 @@ class _MainNavigationState extends State<MainNavigation> {
                     ] else ...[
                       _navItem('Inicio', _homeKey),
                       _navItem('Quiénes Somos', _aboutKey),
-                      _navItem('Galería', _galleryKey),
-                      _navItem('Historia y Eventos', _historiaEventosKey),
+                      _navItem('Galería', _historiaEventosKey),
                       _navItem('Ubicación', _locationKey),
                       if (AppConfig.showMenu) _navItem('Menú', _menuKey),
                       _navItem('FAQ', _faqKey),
@@ -207,7 +203,6 @@ class _MainNavigationState extends State<MainNavigation> {
               const StatsStrip(),
               const EventTypesSection(),
               AboutSection(key: _aboutKey),
-              GallerySection(key: _galleryKey),
               HistoriaEventosSection(key: _historiaEventosKey),
               LocationSection(key: _locationKey),
               if (AppConfig.showMenu) MenuScreen(key: _menuKey),
@@ -252,8 +247,7 @@ class _MainNavigationState extends State<MainNavigation> {
             const SizedBox(height: 8),
             _drawerItem(context, 'Inicio', _homeKey),
             _drawerItem(context, 'Quiénes Somos', _aboutKey),
-            _drawerItem(context, 'Galería', _galleryKey),
-            _drawerItem(context, 'Historia y Eventos', _historiaEventosKey),
+            _drawerItem(context, 'Galería', _historiaEventosKey),
             _drawerItem(context, 'Ubicación', _locationKey),
             if (AppConfig.showMenu) _drawerItem(context, 'Menú', _menuKey),
             _drawerItem(context, 'Preguntas Frecuentes', _faqKey),
@@ -462,15 +456,6 @@ class _SocialIconState extends State<_SocialIcon> {
         ),
       ),
     );
-  }
-}
-
-class GallerySection extends StatelessWidget {
-  const GallerySection({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const GalleryScreen();
   }
 }
 

@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:http/http.dart' as http;
+import 'package:url_launcher/url_launcher.dart';
 import 'analytics.dart';
 import 'theme.dart';
 
@@ -205,7 +207,22 @@ class _ContactSectionState extends State<ContactSection> {
             height: 1.8,
           ),
         ),
-        const SizedBox(height: 40),
+        const SizedBox(height: 24),
+        OutlinedButton.icon(
+          onPressed: () {
+            trackEvent('contact_click', {'channel': 'whatsapp'});
+            launchUrl(Uri.parse('https://wa.me/56997794301'), mode: LaunchMode.externalApplication);
+          },
+          icon: const FaIcon(FontAwesomeIcons.whatsapp, size: 18, color: Color(0xFF1FAF54)),
+          label: const Text('Escríbenos por WhatsApp'),
+          style: OutlinedButton.styleFrom(
+            foregroundColor: AppTheme.dark,
+            side: const BorderSide(color: AppTheme.gold, width: 1.5),
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+          ),
+        ),
+        const SizedBox(height: 32),
         _infoItem(Icons.phone_outlined, '+56 9 9779 4301'),
         const SizedBox(height: 16),
         _infoItem(Icons.email_outlined, 'casonaelcastillo1933@gmail.com'),
@@ -289,7 +306,21 @@ class _ContactSectionState extends State<ContactSection> {
               color: AppTheme.dark,
             ),
           ),
-          const SizedBox(height: 28),
+          const SizedBox(height: 12),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            decoration: BoxDecoration(
+              color: AppTheme.creamAlt,
+              borderRadius: BorderRadius.circular(4),
+              border: const Border(left: BorderSide(color: AppTheme.gold, width: 3)),
+            ),
+            child: const Text(
+              'Realizamos cotizaciones a partir de 120 invitados.',
+              style: TextStyle(fontSize: 13, color: AppTheme.text, fontWeight: FontWeight.w600),
+            ),
+          ),
+          const SizedBox(height: 24),
           if (isMobile) ...[
             _field('Nombre', _nameController),
             const SizedBox(height: 16),
@@ -330,6 +361,7 @@ class _ContactSectionState extends State<ContactSection> {
             width: double.infinity,
             child: ElevatedButton(
               onPressed: _isLoading ? null : _submitForm,
+              style: ElevatedButton.styleFrom(backgroundColor: AppTheme.gold),
               child: _isLoading
                   ? const SizedBox(
                       height: 18,

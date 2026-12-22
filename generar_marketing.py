@@ -336,7 +336,6 @@ def afiche4():
         "*  Matrimonios · Fiestas · Eventos corporativos",
         "*  Casona histórica de diseño francés",
         "*  Parque centenario de acceso privado",
-        "*  A 75 km de Santiago",
     ]
     y = 1058
     for p in props:
@@ -489,7 +488,7 @@ def diptico():
          "Perfectos para fotos y ritos al aire libre."),
         ("Acceso & Ubicación",
          "Los Andes, Valparaíso · Chile.",
-         "A 75 km de Santiago, fácil llegada."),
+         "Fácil llegada en auto."),
     ]
 
     for titulo, l1, l2 in servicios:

@@ -59,7 +59,7 @@ const List<({String pregunta, String respuesta})> kFaqItems = [
     pregunta: '¿Dónde queda Casona Fundo El Castillo y cómo llego?',
     respuesta:
         'Está en Calle Larga, provincia de Los Andes, Región de Valparaíso, a 5 '
-        'minutos del Casino Enjoy Santiago y a unos 75 km de Santiago, con '
+        'minutos del Casino Enjoy Santiago, con '
         'acceso fácil en auto.',
   ),
   (

@@ -280,7 +280,7 @@ class _LocationSectionState extends State<LocationSection> {
           const Divider(indent: 32, endIndent: 32, color: Color(0xFFE0D5C5)),
           const SizedBox(height: 24),
           const Text(
-            'A 5 Minutos Casino Enjoy Santiago.',
+            'Los Andes · Región de Valparaíso\nA 5 minutos del Casino Enjoy Santiago\nEstacionamiento privado dentro del recinto',
             textAlign: TextAlign.center,
             style: TextStyle(color: AppTheme.muted, fontSize: 13, height: 1.7),
           ),
@@ -418,48 +418,87 @@ class _HistoriaEventosSectionState extends State<HistoriaEventosSection>
     'assets/images/imagenes/historia/WhatsApp Image 2026-03-09 at 13.02.07.jpeg',
   ];
 
-  static const List<String> _carpa = [
+  static const List<String> _celebraciones = [
+    'assets/images/carpa/carpa_new21.jpg',
+    'assets/images/carpa/carpa_new31.jpg',
+    'assets/images/carpa/carpa_new13.jpg',
+    'assets/images/carpa/carpa_new1.jpg',
+    'assets/images/imagenes/eventos/WhatsApp Image 2026-03-09 at 13.03.55 (1).jpeg',
+    'assets/images/carpa/carpa_new14.jpg',
+    'assets/images/carpa/carpa_new34.jpg',
+    'assets/images/carpa/carpa_new19.jpg',
+    'assets/images/carpa/carpa_new26.jpg',
+    'assets/images/carpa/carpa_new8.jpg',
+    'assets/images/carpa/carpa_new18.jpg',
+    'assets/images/imagenes/eventos/WhatsApp Image 2026-03-09 at 13.03.54 (1).jpeg',
     'assets/images/carpa/carpa_new4.jpg',
     'assets/images/carpa/carpa_new5.jpg',
     'assets/images/carpa/carpa_new6.jpg',
     'assets/images/carpa/carpa_new7.jpg',
-    'assets/images/carpa/carpa_new8.jpg',
-    'assets/images/carpa/carpa_new9.jpg',
     'assets/images/carpa/carpa_new10.jpg',
     'assets/images/carpa/carpa_new11.jpg',
     'assets/images/carpa/carpa_new12.jpg',
-    'assets/images/carpa/carpa_new13.jpg',
-    'assets/images/carpa/carpa_new14.jpg',
-    'assets/images/carpa/carpa_new15.jpg',
     'assets/images/carpa/carpa_new16.jpg',
     'assets/images/carpa/carpa_new17.jpg',
-    'assets/images/carpa/carpa_new18.jpg',
-    'assets/images/carpa/carpa_new19.jpg',
     'assets/images/carpa/carpa_new20.jpg',
-    'assets/images/carpa/carpa_new21.jpg',
     'assets/images/carpa/carpa_new22.jpg',
     'assets/images/carpa/carpa_new23.jpg',
     'assets/images/carpa/carpa_new24.jpg',
     'assets/images/carpa/carpa_new25.jpg',
-    'assets/images/carpa/carpa_new26.jpg',
     'assets/images/carpa/carpa_new27.jpg',
     'assets/images/carpa/carpa_new28.jpg',
     'assets/images/carpa/carpa_new29.jpg',
     'assets/images/carpa/carpa_new30.jpg',
-    'assets/images/carpa/carpa_new31.jpg',
-    'assets/images/carpa/carpa_new32.jpg',
     'assets/images/carpa/carpa_new33.jpg',
-    'assets/images/carpa/carpa_new34.jpg',
-    'assets/images/carpa/carpa_new1.jpg',
     'assets/images/carpa/carpa_new2.jpg',
     'assets/images/carpa/carpa_new3.jpg',
     'assets/images/carpa/carpa1.jpeg',
     'assets/images/carpa/carpa2.jpeg',
     'assets/images/carpa/carpa3.jpeg',
     'assets/images/carpa/carpa4.jpeg',
+    'assets/images/imagenes/eventos/WhatsApp Image 2026-03-09 at 12.58.04.jpeg',
+    'assets/images/imagenes/eventos/WhatsApp Image 2026-03-09 at 13.03.52.jpeg',
+    'assets/images/imagenes/eventos/WhatsApp Image 2026-03-09 at 13.03.53 (2).jpeg',
+    'assets/images/imagenes/eventos/WhatsApp Image 2026-03-09 at 13.03.53.jpeg',
+    'assets/images/imagenes/eventos/WhatsApp Image 2026-03-09 at 13.03.54.jpeg',
+    'assets/images/imagenes/eventos/WhatsApp Image 2026-03-09 at 13.03.55 (2).jpeg',
+    'assets/images/imagenes/eventos/WhatsApp Image 2026-03-09 at 13.03.55.jpeg',
+    'assets/images/imagenes/eventos/WhatsApp Image 2026-03-09 at 13.04.50 (2).jpeg',
+    'assets/images/carpa/carpa_new15.jpg',
+    'assets/images/carpa/carpa_new32.jpg',
+    'assets/images/carpa/carpa_new9.jpg',
   ];
 
-  static const List<String> _eventos = [
+  static const List<String> _parque = [
+    'assets/images/img5.jpg',
+    'assets/images/pileta.jpeg',
+    'assets/images/img16.jpg',
+    'assets/images/img7.jpg',
+    'assets/images/tranque.jpeg',
+    'assets/images/img6.jpg',
+    'assets/images/img55.jpg',
+    'assets/images/img9.jpg',
+    'assets/images/ubicacion.jpg',
+    'assets/images/quienes-somos.jpg',
+    'assets/images/hero.jpg',
+    'assets/images/img2.jpg',
+    'assets/images/img3.jpg',
+    'assets/images/img8.jpg',
+    'assets/images/img40.jpg',
+    'assets/images/img18.jpg',
+    'assets/images/img4.jpg',
+    'assets/images/img10.jpg',
+    'assets/images/img11.jpg',
+    'assets/images/img12.jpg',
+    'assets/images/img13.jpg',
+    'assets/images/img15.jpg',
+    'assets/images/img17.jpg',
+    'assets/images/img19.jpg',
+    'assets/images/img20.jpg',
+    'assets/images/img21.jpg',
+    'assets/images/img31.jpg',
+    'assets/images/img39.jpg',
+    'assets/images/img54.jpg',
     'assets/images/parque/parque1.jpg',
     'assets/images/parque/parque2.jpg',
     'assets/images/parque/parque3.jpg',
@@ -507,22 +546,36 @@ class _HistoriaEventosSectionState extends State<HistoriaEventosSection>
     'assets/images/parque/parque45.jpg',
     'assets/images/parque/parque46.jpg',
     'assets/images/parque/parque47.jpg',
-    'assets/images/imagenes/eventos/WhatsApp Image 2026-03-09 at 12.58.04.jpeg',
-    'assets/images/imagenes/eventos/WhatsApp Image 2026-03-09 at 13.03.52.jpeg',
-    'assets/images/imagenes/eventos/WhatsApp Image 2026-03-09 at 13.03.53 (2).jpeg',
-    'assets/images/imagenes/eventos/WhatsApp Image 2026-03-09 at 13.03.53.jpeg',
-    'assets/images/imagenes/eventos/WhatsApp Image 2026-03-09 at 13.03.54 (1).jpeg',
-    'assets/images/imagenes/eventos/WhatsApp Image 2026-03-09 at 13.03.54.jpeg',
-    'assets/images/imagenes/eventos/WhatsApp Image 2026-03-09 at 13.03.55 (1).jpeg',
-    'assets/images/imagenes/eventos/WhatsApp Image 2026-03-09 at 13.03.55 (2).jpeg',
-    'assets/images/imagenes/eventos/WhatsApp Image 2026-03-09 at 13.03.55.jpeg',
-    'assets/images/imagenes/eventos/WhatsApp Image 2026-03-09 at 13.04.50 (1).jpeg',
-    'assets/images/imagenes/eventos/WhatsApp Image 2026-03-09 at 13.04.50 (2).jpeg',
-    'assets/images/imagenes/eventos/WhatsApp Image 2026-03-09 at 13.04.50.jpeg',
-    'assets/images/imagenes/eventos/WhatsApp Image 2026-03-09 at 13.04.51 (1).jpeg',
-    'assets/images/imagenes/eventos/WhatsApp Image 2026-03-09 at 13.04.51 (2).jpeg',
-    'assets/images/imagenes/eventos/WhatsApp Image 2026-03-09 at 13.04.51 (3).jpeg',
-    'assets/images/imagenes/eventos/WhatsApp Image 2026-03-09 at 13.04.52 (1).jpeg',
+  ];
+
+  static const List<String> _casona = [
+    'assets/images/img46.jpg',
+    'assets/images/img48.jpg',
+    'assets/images/img52.jpg',
+    'assets/images/img50.jpg',
+    'assets/images/img53.jpg',
+    'assets/images/img43.jpg',
+    'assets/images/img44.jpg',
+    'assets/images/img41.jpg',
+    'assets/images/img42.jpg',
+    'assets/images/img45.jpg',
+    'assets/images/img47.jpg',
+    'assets/images/img49.jpg',
+    'assets/images/img51.jpg',
+    'assets/images/img22.jpg',
+    'assets/images/img26.jpg',
+    'assets/images/img28.jpg',
+    'assets/images/img27.jpg',
+    'assets/images/img23.jpg',
+    'assets/images/img24.jpg',
+    'assets/images/img25.jpg',
+    'assets/images/img29.jpg',
+    'assets/images/img30.jpg',
+    'assets/images/img33.jpg',
+    'assets/images/img35.jpg',
+    'assets/images/img36.jpg',
+    'assets/images/img37.jpg',
+    'assets/images/img38.jpg',
   ];
 
   int _selectedTab = 0;
@@ -530,7 +583,7 @@ class _HistoriaEventosSectionState extends State<HistoriaEventosSection>
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 3, vsync: this);
+    _tabController = TabController(length: 4, vsync: this);
     _tabController.addListener(() {
       if (!_tabController.indexIsChanging) {
         setState(() => _selectedTab = _tabController.index);
@@ -547,7 +600,7 @@ class _HistoriaEventosSectionState extends State<HistoriaEventosSection>
   @override
   Widget build(BuildContext context) {
     final isMobile = MediaQuery.of(context).size.width < 700;
-    final images = _selectedTab == 0 ? _eventos : (_selectedTab == 1 ? _carpa : _historia);
+    final images = [_celebraciones, _parque, _casona, _historia][_selectedTab];
 
     return Container(
       color: AppTheme.cream,
@@ -569,16 +622,16 @@ class _HistoriaEventosSectionState extends State<HistoriaEventosSection>
               child: _PhotoGrid(
                       images: images,
                       isMobile: isMobile,
-                      videos: _selectedTab == 0
-                          ? [
-                              (videoPath: 'assets/videos/video-eventos.mp4', previewPath: 'assets/images/video-preview.jpg'),
-                              (videoPath: 'assets/videos/video-eventos-2.mp4', previewPath: 'assets/images/video-preview-2.jpg'),
-                            ]
-                          : _selectedTab == 1
-                          ? [
-                              (videoPath: 'assets/videos/evento_carpa_video_fadeout.mp4', previewPath: 'assets/images/carpa/carpa1.jpeg'),
-                            ]
-                          : null,
+                      videos: switch (_selectedTab) {
+                        0 => const [
+                            (videoPath: 'assets/videos/evento_carpa_video_fadeout.mp4', previewPath: 'assets/images/carpa/carpa_new26.jpg'),
+                          ],
+                        1 => const [
+                            (videoPath: 'assets/videos/video-eventos.mp4', previewPath: 'assets/images/pileta.jpeg'),
+                            (videoPath: 'assets/videos/video-eventos-2.mp4', previewPath: 'assets/images/img16.jpg'),
+                          ],
+                        _ => null,
+                      },
                     ),
             ),
           ),
@@ -596,7 +649,7 @@ class _HistoriaEventosSectionState extends State<HistoriaEventosSection>
             Container(width: 32, height: 1.5, color: AppTheme.gold),
             const SizedBox(width: 10),
             const Text(
-              'FOTOGRAFÍAS',
+              'GALERÍA',
               style: TextStyle(
                 fontSize: 11,
                 letterSpacing: 2.5,
@@ -607,7 +660,7 @@ class _HistoriaEventosSectionState extends State<HistoriaEventosSection>
           ],
         ),
         const SizedBox(height: 14),
-        Text('Historia y Eventos', style: Theme.of(context).textTheme.headlineMedium),
+        Text('Espacios con historia', style: Theme.of(context).textTheme.headlineMedium),
         const SizedBox(height: 6),
         Container(width: 48, height: 2, color: AppTheme.gold),
         const SizedBox(height: 8),
@@ -626,7 +679,7 @@ class _HistoriaEventosSectionState extends State<HistoriaEventosSection>
       ),
       child: TabBar(
         controller: _tabController,
-        isScrollable: false,
+        isScrollable: MediaQuery.of(context).size.width < 700,
         labelColor: AppTheme.dark,
         unselectedLabelColor: AppTheme.muted,
         indicatorColor: AppTheme.gold,
@@ -642,8 +695,9 @@ class _HistoriaEventosSectionState extends State<HistoriaEventosSection>
           letterSpacing: 1.2,
         ),
         tabs: [
-          Tab(text: 'EVENTOS  (${_eventos.length})'),
-          Tab(text: 'EVENTOS EN CARPA  (${_carpa.length})'),
+          Tab(text: 'CELEBRACIONES  (${_celebraciones.length})'),
+          Tab(text: 'PARQUE  (${_parque.length})'),
+          Tab(text: 'CASONA  (${_casona.length})'),
           Tab(text: 'HISTORIA  (${_historia.length})'),
         ],
       ),
@@ -688,11 +742,12 @@ class _PhotoGridState extends State<_PhotoGrid> {
           ),
           itemCount: displayCount,
           itemBuilder: (context, index) {
-            if (index < videoCount) {
-              final v = widget.videos![index];
+            const videoStart = 3;
+            if (index >= videoStart && index < videoStart + videoCount) {
+              final v = widget.videos![index - videoStart];
               return _VideoTile(videoPath: v.videoPath, previewPath: v.previewPath);
             }
-            final imgIndex = index - videoCount;
+            final imgIndex = index < videoStart ? index : index - videoCount;
             return GestureDetector(
               onTap: () => _openViewer(context, imgIndex),
               child: Hero(
