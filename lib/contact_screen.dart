@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:http/http.dart' as http;
 import 'package:url_launcher/url_launcher.dart';
@@ -13,6 +14,10 @@ const _kFormspreeId = 'xyknkdqo';
 // Respaldo: Formspree, solo si la función falla. Formspree retiene los envíos al pasar su
 // límite mensual pero igual responde OK, por eso NO es el principal.
 const _kEnviarEndpoint = '/.netlify/functions/enviar';
+
+// Misma regla que EMAIL_RE en netlify/functions/enviar.js: si la función no acepta
+// el correo, el aviso llega sin la opción de responder.
+final _kEmailRe = RegExp(r'^[A-Za-z0-9._+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$');
 
 Future<bool> _postJson(Uri url, Map<String, dynamic> body) async {
   try {
@@ -84,8 +89,27 @@ class _ContactSectionState extends State<ContactSection> {
     }
   }
 
+  // El botón queda lejos del primer campo (sobre todo en celular): sin aviso ni
+  // scroll, un error de validación parece un envío que no hizo nada.
+  void _mostrarCampoInvalido(BuildContext campo) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(const SnackBar(content: Text('Revisa los campos marcados en rojo.')));
+    Scrollable.ensureVisible(
+      campo,
+      alignment: 0.3,
+      duration: const Duration(milliseconds: 400),
+      curve: Curves.easeInOut,
+    );
+  }
+
   Future<void> _submitForm() async {
-    if (!_formKey.currentState!.validate()) return;
+    final invalidos = _formKey.currentState!.validateGranularly();
+    if (invalidos.isNotEmpty) {
+      _mostrarCampoInvalido(invalidos.first.context);
+      return;
+    }
+    ScaffoldMessenger.of(context).hideCurrentSnackBar();
     setState(() => _isLoading = true);
     try {
       final isLocalhost = Uri.base.host == 'localhost' || Uri.base.host == '127.0.0.1';
@@ -94,7 +118,7 @@ class _ContactSectionState extends State<ContactSection> {
         final campos = {
           'nombre': _nameController.text,
           'celular': _phoneController.text,
-          'correo': _emailController.text,
+          'correo': _emailController.text.trim(),
           'tipo_evento': _tipoEvento ?? '',
           'fecha_aproximada': _dateController.text,
           'numero_invitados': _guestsController.text,
@@ -102,12 +126,12 @@ class _ContactSectionState extends State<ContactSection> {
         };
         final enviado = await _postJson(Uri.base.resolve(_kEnviarEndpoint), {
           ...campos,
-          '_replyto': _emailController.text,
+          '_replyto': _emailController.text.trim(),
           '_subject': 'Cotización web · ${_nameController.text}',
         }) ||
             await _postJson(Uri.parse('https://formspree.io/f/$_kFormspreeId'), {
               ...campos,
-              '_replyto': _emailController.text,
+              '_replyto': _emailController.text.trim(),
             });
         if (!enviado) throw Exception('Fallaron ambos servicios');
       }
@@ -470,18 +494,20 @@ class _ContactSectionState extends State<ContactSection> {
           keyboardType: isPhone
               ? TextInputType.phone
               : (isNumber ? TextInputType.number : (isEmail ? TextInputType.emailAddress : TextInputType.text)),
+          inputFormatters: isNumber
+              ? [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(4)]
+              : null,
           style: const TextStyle(fontSize: 14, color: AppTheme.text),
           decoration: _fieldDecoration(),
           validator: (value) {
-            if (value == null || value.isEmpty) {
+            if (value == null || value.trim().isEmpty) {
               return required ? 'Campo requerido' : null;
             }
-            if (isEmail && !value.contains('@')) return 'Correo inválido';
+            if (isEmail && !_kEmailRe.hasMatch(value.trim())) return 'Correo inválido';
             if (isPhone) {
               final digits = value.replaceAll(RegExp(r'\D'), '');
               if (digits.length < 8) return 'Ingresa un celular válido';
             }
-            if (isNumber && int.tryParse(value) == null) return 'Ingresa solo números';
             return null;
           },
         ),
